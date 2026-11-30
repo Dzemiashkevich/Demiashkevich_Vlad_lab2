@@ -20,23 +20,6 @@ py -3.10 -m venv .venv
 python -m pip install --upgrade pip
 ```
 
-Установите зависимости, используемые ноутбуками:
-
-```bash
-python -m pip install numpy pandas matplotlib seaborn scipy "scikit-learn>=1.2" joblib jupyterlab ipykernel
-```
-
-Если в репозитории есть `requirements.txt`, вместо ручной установки можно использовать:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Зарегистрируйте окружение как Jupyter kernel (необязательно, но удобно):
-
-```bash
-python -m ipykernel install --user --name rent-project --display-name "Python (rent-project)"
-```
 
 ### Где запускать Jupyter
 
@@ -66,7 +49,7 @@ data/raw/rent_v08.csv
 2. **`notebooks/02_feature_engineering.ipynb` — анализ признаков.** Исследует гипотезы о признаках, корреляции, распределения и различия между группами. Если по итогам анализа меняется код в `modules/transformers.py`, после изменений нужно повторно выполнить `01_preprocessing.ipynb`.
 3. **`notebooks/03_modeling.ipynb` — моделирование.** Загружает `train.csv`, `val.csv` и сохранённый препроцессор, сравнивает модели, подбирает гиперпараметры, анализирует важность признаков и остатки, затем сохраняет лучшую модель.
 
-Для воспроизводимого запуска используйте **Kernel → Restart & Run All**. После изменений в `modules/transformers.py` порядок такой: повторно запустить `01_preprocessing.ipynb`, затем `03_modeling.ipynb`. `02_feature_engineering.ipynb` — аналитический этап; он использует данные, созданные первым ноутбуком.
+
 
 ## 3. Структура проекта
 
@@ -93,7 +76,7 @@ project/
 │   ├── 01_preprocessing.ipynb        # аудит, разбиение и preprocessing
 │   ├── 02_feature_engineering.ipynb  # анализ и отбор признаков
 │   └── 03_modeling.ipynb             # обучение и оценка моделей
-├── requirements.txt                 # зависимости (если файл добавлен в репозиторий)
+├── requirements.txt                 # зависимости 
 └── README.md
 ```
 
@@ -127,12 +110,19 @@ project/
 
 | Метрика | Значение | Выборка |
 |---|---:|---|
-| MAE | 4 053,9 руб. | validation |
-| RMSE | 5 482,5 руб. | validation |
-| R² | 0,8477 | validation |
-| Средний MAE по 5-fold CV | 4 292,0 руб. | train / cross-validation |
+| MAE | 3366.5 руб. | validation |
+| RMSE | 4643.0 руб. | validation |
+| R² | 0.8907 | validation |
 
-**Метрики на тестовой выборке пока не рассчитаны.** Хотя 20% данных сохранены в `data/interim/test_raw.csv`, текущий `03_modeling.ipynb` прямо указывает, что тест не используется. Поэтому значение качества на test нельзя указывать до отдельного финального тестирования сохранённой модели на отложенных данных.
+
+**Метрики на тестовой выборке рассчитаны.**
+
+| Метрика | Значение | Выборка |
+|---|---:|---|
+| MAE | 3590.79 руб. | validation |
+| RMSE | 5083.81 руб. | validation |
+| R² | 0.8851 | test |
+
 
 > Примечание: приведённые значения — результаты сохранённого запуска ноутбука. После изменения данных, признаков, версий библиотек или параметров обучения метрики могут измениться.
 
