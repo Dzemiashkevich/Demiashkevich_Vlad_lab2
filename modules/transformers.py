@@ -104,9 +104,6 @@ class LogFeatureAdder(BaseEstimator, TransformerMixin):
                 X[f"{self.prefix}{col}"] = np.log1p(vals)
         return X
 
-# ============================================================
-# 1. Нормализация категорий
-# ============================================================
 
 class CategoricalNormalizer(BaseEstimator, TransformerMixin):
     def __init__(self, mappings=None):
