@@ -7,9 +7,6 @@ from sklearn.base import BaseEstimator, TransformerMixin
 
 TARGET = "rent_rub"
 
-# ============================================================
-# Маппинги категорий (после strip/lower/rstrip)
-# ============================================================
 
 HOUSE_TYPE_MAP = {
     "панель": "панельный", "панельн": "панельный",
@@ -90,7 +87,7 @@ DEFAULT_LOG_COLS = ["total_area", "metro_distance_m", "distance_to_center_km"]
 
 
 class LogFeatureAdder(BaseEstimator, TransformerMixin):
-    """Добавляет log1p-признаки для указанных числовых колонок."""
+
 
     def __init__(self, cols=None, prefix="log1p_"):
         self.cols = cols if cols is not None else list(DEFAULT_LOG_COLS)
@@ -129,9 +126,7 @@ class CategoricalNormalizer(BaseEstimator, TransformerMixin):
         return X
 
 
-# ============================================================
-# 2. rooms: str → number, "студия" → 0
-# ============================================================
+
 
 class RoomsToNumber(BaseEstimator, TransformerMixin):
     def fit(self, X, y=None):
@@ -146,9 +141,7 @@ class RoomsToNumber(BaseEstimator, TransformerMixin):
         return X
 
 
-# ============================================================
-# 3. Невалидные значения → NaN
-# ============================================================
+
 
 class InvalidValueCleaner(BaseEstimator, TransformerMixin):
     def fit(self, X, y=None):
@@ -164,9 +157,7 @@ class InvalidValueCleaner(BaseEstimator, TransformerMixin):
         return X
 
 
-# ============================================================
-# 4. ceiling_height: флаг ДО клиппинга + клиппинг
-# ============================================================
+
 
 class CeilingOutlierFlagger(BaseEstimator, TransformerMixin):
     def __init__(self, lower=2.0, upper=4.5):
@@ -187,9 +178,6 @@ class CeilingOutlierFlagger(BaseEstimator, TransformerMixin):
         return X
 
 
-# ============================================================
-# 5. Доменный клиппинг остальных
-# ============================================================
 
 class DomainClipper(BaseEstimator, TransformerMixin):
     def __init__(self, clips=None):
@@ -206,17 +194,8 @@ class DomainClipper(BaseEstimator, TransformerMixin):
         return X
 
 
-# ============================================================
-# 6. Групповое заполнение пропусков
-# ============================================================
 
 class GroupImputer(BaseEstimator, TransformerMixin):
-    """Заполняет target_col агрегатом по группам в group_cols.
-
-    - fit учится только на train;
-    - в transform группы, которых не было в train, получают fallback;
-    - add_indicator=True создаёт {target_col}_was_missing.
-    """
 
     def __init__(
         self,
@@ -300,9 +279,7 @@ class GroupImputer(BaseEstimator, TransformerMixin):
         return X
 
 
-# ============================================================
-# 7. Feature engineering
-# ============================================================
+
 
 class RentFeatureBuilder(BaseEstimator, TransformerMixin):
     def __init__(self, ref_year=2026):
@@ -323,9 +300,7 @@ class RentFeatureBuilder(BaseEstimator, TransformerMixin):
         return X
 
 
-# ============================================================
-# 8. rooms_cat
-# ============================================================
+
 
 class RoomsCategorizer(BaseEstimator, TransformerMixin):
     def fit(self, X, y=None):
